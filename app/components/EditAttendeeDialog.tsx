@@ -4,20 +4,17 @@ import { fullName, isFlagSet, padTicketNumber } from "@/utils/attendee";
 import { Attendee, AttendeeDetails } from "@/utils/types";
 import { useEffect, useRef, useState } from "react";
 
-/** Props for the edit attendee dialog. */
-type EditAttendeeDialogProps = {
-	/** The attendee being edited. */
+interface EditAttendeeDialogProps {
 	attendee: Attendee;
-	/** Saves the details, resolving to an error message or null on success. */
 	onSave: (details: AttendeeDetails) => Promise<string | null>;
-	/** Closes the dialog without saving. */
 	onClose: () => void;
-};
+}
 
-const inputClass =
-	"w-full rounded-lg border-2 border-line bg-card px-3 py-2.5 text-base outline-none focus:border-fern focus:ring-4 focus:ring-fern/20";
-
-export default function EditAttendeeDialog({ attendee, onSave, onClose }: EditAttendeeDialogProps) {
+export default function EditAttendeeDialog({
+	attendee,
+	onSave,
+	onClose,
+}: EditAttendeeDialogProps) {
 	const dialogRef = useRef<HTMLDialogElement>(null);
 	const [details, setDetails] = useState<AttendeeDetails>({
 		firstName: attendee.firstName,
@@ -79,7 +76,7 @@ export default function EditAttendeeDialog({ attendee, onSave, onClose }: EditAt
 							autoFocus
 							value={details.firstName}
 							onChange={(e) => update("firstName", e.target.value)}
-							className={inputClass}
+							className="w-full rounded-lg border-2 border-line bg-card px-3 py-2.5 text-base outline-none focus:border-fern focus:ring-4 focus:ring-fern/20"
 						/>
 					</label>
 					<label className="flex flex-col gap-1.5">
@@ -87,7 +84,7 @@ export default function EditAttendeeDialog({ attendee, onSave, onClose }: EditAt
 						<input
 							value={details.lastName}
 							onChange={(e) => update("lastName", e.target.value)}
-							className={inputClass}
+							className="w-full rounded-lg border-2 border-line bg-card px-3 py-2.5 text-base outline-none focus:border-fern focus:ring-4 focus:ring-fern/20"
 						/>
 					</label>
 					<label className="flex flex-col gap-1.5 sm:col-span-2">
@@ -97,7 +94,7 @@ export default function EditAttendeeDialog({ attendee, onSave, onClose }: EditAt
 							type="date"
 							value={details.dateOfBirth}
 							onChange={(e) => update("dateOfBirth", e.target.value)}
-							className={inputClass}
+							className="w-full rounded-lg border-2 border-line bg-card px-3 py-2.5 text-base outline-none focus:border-fern focus:ring-4 focus:ring-fern/20"
 						/>
 					</label>
 				</div>
@@ -124,7 +121,10 @@ export default function EditAttendeeDialog({ attendee, onSave, onClose }: EditAt
 				</div>
 
 				{error && (
-					<p role="alert" className="rounded-lg bg-pohutukawa-soft px-3 py-2 text-sm font-semibold text-pohutukawa">
+					<p
+						role="alert"
+						className="rounded-lg bg-pohutukawa-soft px-3 py-2 text-sm font-semibold text-pohutukawa"
+					>
 						{error}
 					</p>
 				)}
